@@ -81,6 +81,8 @@ public class MenuApp {
     }
 
 
+
+
     public void showMenuAdmin(){
 
         while (true){
@@ -246,12 +248,12 @@ public class MenuApp {
                     break;
                 case 4:
                     System.out.println("Ver ordenes");
-                    //categoryView.getAllCategories();
+                    orderView.getAllOrders();
                     break;
                 case 5:
                     System.out.println("Eliminar orden");
-                    int idDelete = FormValidator.validateInt("Ingrese el id de la categoria a eliminar");
-                    //categoryView.deleteCategoryById(idDelete);
+
+                    orderView.deleteOrderById();
                     break;
                 case 6:
                     System.out.println("Volviendo al menu anterior");

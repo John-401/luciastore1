@@ -50,16 +50,14 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Optional<Order> getOrderById(int id) {
-        return Optional.empty();
+
+        return orderPersistencePort.findOrderById(id);
     }
 
     @Override
     public List<Order> getAllOrders() {
 
-        List<Order> orders = OrderPersistencePort.
-
-
-        return List.of();
+        return orderPersistencePort.findAllOrders();
     }
 
     @Override
@@ -69,6 +67,8 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public void deleteOrder(int id) {
+
+        orderPersistencePort.deleteOrder(id);
 
     }
 }

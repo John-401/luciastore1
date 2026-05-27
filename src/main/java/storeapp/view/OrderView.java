@@ -10,6 +10,7 @@ import storeapp.utils.FormValidator;
 import storeapp.utils.date.DateValidator;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class OrderView {
 
@@ -41,9 +42,39 @@ public class OrderView {
         Order order = orderUseCase.getOrderById(id_order).orElseThrow();
 
         System.out.println("Orden encontrada: " + order.getOrderId() + "\n" +
+                "Fecha de  la Ordern" +order.getOrderDate()+ "\n" +
                 "Nombre" + order.getCustomer().getName() + "\n" +
-                "Apellido" + order.getCustomer().getLastName());
+                "Apellido" + order.getCustomer().getLastName() + "\n" +
+                "Producto" + order.getProduct().getDescription() + "\n" +
+                "Cantidad" + order.getQuantity() + "\n" +
+                "Precio Total" + order.getTotalPrice() + "\n" +
+                "Metodo de Pago" + order.getPaidMethod() + "\n" +
+                "Estado de la Orden" + order.getOrderStatus());
     }
 
+
+    public void getAllOrders(){
+
+        List<Order> orders = orderUseCase.getAllOrders();
+
+        for(Order order: orders){
+            System.out.println("Orden encontrada: " + order.getOrderId() + "\n" +
+                    "Fecha de  la Ordern" +order.getOrderDate()+ "\n" +
+                    "Nombre" + order.getCustomer().getName() + "\n" +
+                    "Apellido" + order.getCustomer().getLastName() + "\n" +
+                    "Producto" + order.getProduct().getDescription() + "\n" +
+                    "Cantidad" + order.getQuantity() + "\n" +
+                    "Precio Total" + order.getTotalPrice() + "\n" +
+                    "Metodo de Pago" + order.getPaidMethod() + "\n" +
+                    "Estado de la Orden" + order.getOrderStatus());
+        }
+    }
+
+
+    public void deleteOrderById(){
+        int id_order = FormValidator.validateInt("Ingrese el Id de la orden a eliminar");
+        orderUseCase.deleteOrder(id_order);
+        System.out.println("Orden eliminada correctamente");
+    }
 
 }

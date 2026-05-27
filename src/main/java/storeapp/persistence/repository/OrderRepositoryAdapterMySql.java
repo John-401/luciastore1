@@ -27,7 +27,7 @@ public class OrderRepositoryAdapterMySql implements OrderPersistencePort {
     @Override
     public Order saveOrder(Order order) {
 
-        String sql = "INSERT INTO purchase_order(date_order , customer, product, quantity,total, paid_method ,order_state) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO product_order(date_order , customer, product, quantity,total, paid_method ,order_state) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try(PreparedStatement ps = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)){
 
@@ -66,7 +66,7 @@ public class OrderRepositoryAdapterMySql implements OrderPersistencePort {
         p.description   AS product_description,
         p.price         AS product_price,
         p.stock         AS product_stock
-    FROM purchase_order o
+    FROM product_order o
     JOIN customer c ON o.customer = c.id_customer
     JOIN product  p ON o.product  = p.id_product
     WHERE o.id_order = ?
@@ -88,7 +88,26 @@ public class OrderRepositoryAdapterMySql implements OrderPersistencePort {
     public List<Order> findAllOrders() {
 
         List<Order> orders = new ArrayList<>();
-        String sql = "SELECT * FROM purchase_order";
+        String sql = """
+    SELECT 
+        o.id_order,
+        o.date_order,
+        o.quantity,
+        o.total,
+        o.paid_method,
+        o.order_state,
+        c.id_customer            AS customer_id,
+        c.name          AS customer_name,
+        c.last_name     AS customer_last_name,
+        c.email         AS customer_email,
+        p.id_product    AS product_id,
+        p.description   AS product_description,
+        p.price         AS product_price,
+        p.stock         AS product_stock
+    FROM product_order o
+    JOIN customer c ON o.customer = c.id_customer
+    JOIN product  p ON o.product  = p.id_product
+    """;
 
         try(PreparedStatement ps = connection.prepareStatement(sql);
             ResultSet rs= ps.executeQuery()){
@@ -111,6 +130,16 @@ public class OrderRepositoryAdapterMySql implements OrderPersistencePort {
 
     @Override
     public void deleteOrder(int id) {
+
+        String sql = "DELETE FROM product_order WHERE id_order = ?";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            int rows = ps.executeUpdate();
+            //return rows > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al eliminar orden: " + e.getMessage(), e);
+        }
 
     }
 
